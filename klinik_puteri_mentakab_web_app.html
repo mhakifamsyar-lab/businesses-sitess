@@ -1,0 +1,1208 @@
+<!DOCTYPE html>
+<html lang="ms" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Klinik Puteri Mentakab | Klinik Perubatan & Keluarga Mentakab, Pahang</title>
+    <meta name="description" content="Klinik Puteri Mentakab menawarkan perkhidmatan kesihatan umum, kesihatan ibu dan anak, imbasan ultrasound, pemeriksaan kesihatan, dan rawatan pesakit luar di Bandar Mentakab.">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#f0fdfa',
+                            100: '#ccfbf1',
+                            500: '#14b8a6',
+                            600: '#0d9488',
+                            700: '#0f766e',
+                            800: '#115e59',
+                            900: '#134e4a',
+                        },
+                        accent: {
+                            50: '#fff1f2',
+                            100: '#ffe4e6',
+                            500: '#f43f5e',
+                            600: '#e11d48',
+                            700: '#be123c',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(12px);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-brand-500 selection:text-white">
+
+    <!-- Top Announcement Bar -->
+    <div class="bg-brand-900 text-teal-100 text-xs sm:text-sm py-2 px-4">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-2">
+            <div class="flex items-center gap-4 flex-wrap justify-center sm:justify-start">
+                <span class="flex items-center gap-1.5">
+                    <i class="fa-solid fa-location-dot text-brand-500"></i> No 27, Jalan Bunga Matahari, Bandar Mentakab
+                </span>
+                <span class="hidden md:inline text-slate-500">|</span>
+                <span class="flex items-center gap-1.5">
+                    <i class="fa-solid fa-clock text-brand-500"></i> Isnin - Sabtu: 8:00 AM - 10:00 PM (Ahad Tutup)
+                </span>
+            </div>
+            <div class="flex items-center gap-3">
+                <a href="tel:092777550" class="hover:text-white transition flex items-center gap-1">
+                    <i class="fa-solid fa-phone text-xs"></i> 09-277 7550
+                </a>
+                <span>•</span>
+                <a href="https://wa.me/60164400117" target="_blank" class="hover:text-white transition flex items-center gap-1">
+                    <i class="fa-brands fa-whatsapp text-emerald-400 font-bold"></i> 016-440 0117
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation Header -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md shadow-sm border-b border-slate-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo & Clinic Title -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-brand-700 to-brand-500 flex items-center justify-center text-white shadow-md shadow-brand-500/20 group-hover:scale-105 transition duration-300">
+                        <i class="fa-solid fa-user-nurse text-2xl"></i>
+                    </div>
+                    <div>
+                        <span class="text-xl font-extrabold text-slate-900 tracking-tight block leading-none">KLINIK PUTERI</span>
+                        <span class="text-xs font-semibold text-brand-600 tracking-widest uppercase block mt-1">MENTAKAB</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden lg:flex items-center gap-8 text-sm font-medium text-slate-600">
+                    <a href="#utama" class="hover:text-brand-600 transition">Utama</a>
+                    <a href="#perkhidmatan" class="hover:text-brand-600 transition">Perkhidmatan</a>
+                    <a href="#kemudahan" class="hover:text-brand-600 transition">Kemudahan & Akses</a>
+                    <a href="#waktu" class="hover:text-brand-600 transition">Waktu Operasi</a>
+                    <a href="#kalkulator-bmi" class="hover:text-brand-600 transition">BMI Tool</a>
+                    <a href="#faq" class="hover:text-brand-600 transition">FAQ</a>
+                </nav>
+
+                <!-- Header CTA Actions -->
+                <div class="hidden sm:flex items-center gap-3">
+                    <button onclick="openAppointmentModal()" class="bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm px-5 py-2.5 rounded-xl shadow-md shadow-brand-600/20 hover:shadow-lg hover:-translate-y-0.5 transition duration-200 flex items-center gap-2">
+                        <i class="fa-regular fa-calendar-check"></i> Tempah Temujanji
+                    </button>
+                </div>
+
+                <!-- Mobile menu button -->
+                <button type="button" onclick="toggleMobileMenu()" class="lg:hidden p-2 rounded-xl text-slate-600 hover:bg-slate-100 focus:outline-none">
+                    <i class="fa-solid fa-bars text-xl" id="menu-icon"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-white border-b border-slate-200 px-4 pt-2 pb-6 space-y-3">
+            <a href="#utama" onclick="toggleMobileMenu()" class="block py-2 text-slate-700 font-medium hover:text-brand-600">Utama</a>
+            <a href="#perkhidmatan" onclick="toggleMobileMenu()" class="block py-2 text-slate-700 font-medium hover:text-brand-600">Perkhidmatan</a>
+            <a href="#kemudahan" onclick="toggleMobileMenu()" class="block py-2 text-slate-700 font-medium hover:text-brand-600">Kemudahan & Pembayaran</a>
+            <a href="#waktu" onclick="toggleMobileMenu()" class="block py-2 text-slate-700 font-medium hover:text-brand-600">Waktu Operasi</a>
+            <a href="#kalkulator-bmi" onclick="toggleMobileMenu()" class="block py-2 text-slate-700 font-medium hover:text-brand-600">Kalkulator BMI</a>
+            <a href="#faq" onclick="toggleMobileMenu()" class="block py-2 text-slate-700 font-medium hover:text-brand-600">Soalan Lazim</a>
+            <div class="pt-2 border-t border-slate-100 flex flex-col gap-2">
+                <button onclick="openAppointmentModal(); toggleMobileMenu();" class="w-full bg-brand-600 text-white font-semibold py-3 rounded-xl shadow text-center flex items-center justify-center gap-2">
+                    <i class="fa-regular fa-calendar-check"></i> Tempah Temujanji / Pertanyaan
+                </button>
+                <a href="https://wa.me/60164400117" target="_blank" class="w-full bg-emerald-500 text-white font-semibold py-3 rounded-xl shadow text-center flex items-center justify-center gap-2">
+                    <i class="fa-brands fa-whatsapp text-lg"></i> Hubungi WhatsApp (016-440 0117)
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="utama" class="relative overflow-hidden bg-gradient-to-b from-teal-50/80 via-white to-slate-50 pt-8 pb-16 lg:pt-16 lg:pb-24">
+        <!-- Background decorative blobs -->
+        <div class="absolute -top-24 -right-24 w-96 h-96 bg-brand-200/50 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute top-1/2 -left-24 w-80 h-80 bg-cyan-200/40 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Left Content Column -->
+                <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                    
+                    <!-- Live Operating Status Pill -->
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white shadow-sm border border-slate-200 text-xs sm:text-sm font-medium">
+                        <span id="live-status-dot" class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                        <span id="live-status-text" class="text-slate-700 font-semibold">Memeriksa Status Klinik...</span>
+                    </div>
+
+                    <h1 class="text-3xl sm:text-5xl font-extrabold text-slate-900 leading-tight tracking-tight">
+                        Penjagaan Kesihatan <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-600 to-teal-500">Mesra, Profesional & Dipercayai</span> Di Mentakab
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-slate-600 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                        Klinik Puteri Mentakab bersedia memberikan khidmat rawatan perubatan umum, pemeriksaan ibu & anak, imbasan ultrasound, imunisasi, serta ujian kesihatan komprehensif dengan suasana selesa dan kemudahan mesra kerusi roda.
+                    </p>
+
+                    <!-- Quick Key Features Pills -->
+                    <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-2 text-xs sm:text-sm text-slate-700 font-medium">
+                        <div class="flex items-center gap-1.5 px-3 py-1.5 bg-white rounded-lg border border-slate-200 shadow-xs">
+                            <i class="fa-solid fa-wheelchair text-brand-600"></i> Mesra Kerusi Roda
+                        </div>
+                        <div class="flex items-center gap-1.5 px-3 py-1.5 bg-white rounded-lg border border-slate-200 shadow-xs">
+                            <i class="fa-solid fa-credit-card text-brand-600"></i> Kad & NFC/QR Accepted
+                        </div>
+                        <div class="flex items-center gap-1.5 px-3 py-1.5 bg-white rounded-lg border border-slate-200 shadow-xs">
+                            <i class="fa-solid fa-user-doctor text-brand-600"></i> Doktor Pengamal Perubatan GP
+                        </div>
+                    </div>
+
+                    <!-- Call to Action Buttons -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-4">
+                        <button onclick="openAppointmentModal()" class="w-full sm:w-auto bg-brand-600 hover:bg-brand-700 text-white font-bold px-8 py-4 rounded-xl shadow-lg shadow-brand-600/30 hover:shadow-xl hover:-translate-y-0.5 transition duration-200 flex items-center justify-center gap-2 text-base">
+                            <i class="fa-regular fa-calendar-check text-lg"></i> Tempah Temujanji
+                        </button>
+
+                        <a href="https://wa.me/60164400117?text=Halo%20Klinik%20Puteri%20Mentakab,%20saya%20ingin%20bertanya%20maklumat%20rawatan." target="_blank" class="w-full sm:w-auto bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-7 py-4 rounded-xl shadow-md hover:shadow-lg hover:-translate-y-0.5 transition duration-200 flex items-center justify-center gap-2 text-base">
+                            <i class="fa-brands fa-whatsapp text-xl"></i> WhatsApp Direct
+                        </a>
+                    </div>
+
+                    <!-- Quick Contact Badges -->
+                    <div class="pt-4 border-t border-slate-200/80 grid grid-cols-2 sm:grid-cols-3 gap-4 text-left">
+                        <div>
+                            <span class="text-xs text-slate-400 font-semibold uppercase block">Telefon Pejabat</span>
+                            <a href="tel:092777550" class="text-slate-800 font-bold hover:text-brand-600 text-sm">09-277 7550</a>
+                        </div>
+                        <div>
+                            <span class="text-xs text-slate-400 font-semibold uppercase block">WhatsApp / Talian Terus</span>
+                            <a href="https://wa.me/60164400117" target="_blank" class="text-slate-800 font-bold hover:text-brand-600 text-sm">016-440 0117</a>
+                        </div>
+                        <div class="col-span-2 sm:col-span-1">
+                            <span class="text-xs text-slate-400 font-semibold uppercase block">E-mel Rasmi</span>
+                            <a href="mailto:klinikputeri23@gmail.com" class="text-slate-800 font-bold hover:text-brand-600 text-xs sm:text-sm truncate block">klinikputeri23@gmail.com</a>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Right Card Graphic & Quick Info Container -->
+                <div class="lg:col-span-5">
+                    <div class="relative max-w-md mx-auto">
+                        <!-- Card decoration background -->
+                        <div class="absolute -inset-1.5 bg-gradient-to-r from-brand-500 to-cyan-500 rounded-3xl blur-md opacity-30"></div>
+                        
+                        <div class="relative bg-white p-6 sm:p-8 rounded-3xl shadow-xl border border-slate-100 space-y-6">
+                            
+                            <div class="flex items-center justify-between">
+                                <span class="bg-brand-100 text-brand-800 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">
+                                    Pusat Perubatan Mentakab
+                                </span>
+                                <span class="text-slate-400 text-xs">
+                                    <i class="fa-solid fa-star text-amber-400"></i> 4.7 Google Rating
+                                </span>
+                            </div>
+
+                            <!-- Clinic Card Header -->
+                            <div class="border-b border-slate-100 pb-4">
+                                <h3 class="text-2xl font-bold text-slate-900">Klinik Puteri Mentakab</h3>
+                                <p class="text-xs text-slate-500 mt-1 flex items-center gap-1">
+                                    <i class="fa-solid fa-map-pin text-brand-500"></i> No 27, Jalan Bunga Matahari, Bandar Mentakab
+                                </p>
+                            </div>
+
+                            <!-- Operating Hours Mini Display -->
+                            <div class="space-y-2.5 text-xs sm:text-sm">
+                                <div class="flex justify-between items-center py-1 border-b border-slate-50">
+                                    <span class="text-slate-600 font-medium">Isnin - Jumaat</span>
+                                    <span class="font-bold text-slate-900">8:00 AM – 10:00 PM</span>
+                                </div>
+                                <div class="flex justify-between items-center py-1 border-b border-slate-50">
+                                    <span class="text-slate-600 font-medium">Sabtu</span>
+                                    <span class="font-bold text-slate-900">8:00 AM – 10:00 PM</span>
+                                </div>
+                                <div class="flex justify-between items-center py-1">
+                                    <span class="text-slate-600 font-medium">Ahad</span>
+                                    <span class="font-bold text-rose-600 bg-rose-50 px-2 py-0.5 rounded">Tutup</span>
+                                </div>
+                            </div>
+
+                            <!-- Map Action Card -->
+                            <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200/60 flex items-center justify-between">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-10 h-10 rounded-xl bg-slate-900 text-white flex items-center justify-center">
+                                        <i class="fa-solid fa-diamond-turn-right text-lg"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-xs font-bold text-slate-800">Cari Lokasi Kami</p>
+                                        <p class="text-[11px] text-slate-500">Google Maps / Waze</p>
+                                    </div>
+                                </div>
+                                <a href="https://maps.google.com/?cid=16593827241652018005" target="_blank" class="bg-white border border-slate-300 hover:bg-slate-100 text-slate-700 text-xs font-semibold px-3 py-2 rounded-lg transition shadow-xs">
+                                    Buka Peta <i class="fa-solid fa-arrow-up-right-from-square text-[10px] ml-1"></i>
+                                </a>
+                            </div>
+
+                            <!-- Quick Notice -->
+                            <div class="text-[11px] text-slate-500 flex items-start gap-2 bg-amber-50/80 p-3 rounded-xl border border-amber-200/60">
+                                <i class="fa-solid fa-circle-info text-amber-600 mt-0.5"></i>
+                                <span>Pesakit walk-in sentiasa dialu-alukan. Temujanji disyorkan untuk imbasan ultrasound & pemeriksaan khas.</span>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Accessibility & Payment Highlights -->
+    <section class="bg-white py-12 border-y border-slate-200/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                
+                <!-- Card 1: Wheelchair Accessibility -->
+                <div class="p-6 rounded-2xl bg-gradient-to-br from-teal-50/50 to-slate-50 border border-teal-100 hover:border-brand-300 transition duration-300">
+                    <div class="w-12 h-12 rounded-xl bg-brand-100 text-brand-700 flex items-center justify-center text-xl mb-4">
+                        <i class="fa-solid fa-wheelchair"></i>
+                    </div>
+                    <h4 class="text-lg font-bold text-slate-900 mb-2">100% Mesra Kerusi Roda</h4>
+                    <ul class="text-xs text-slate-600 space-y-1.5">
+                        <li class="flex items-center gap-1.5"><i class="fa-solid fa-check text-emerald-500"></i> Tempat letak kereta khas OKU</li>
+                        <li class="flex items-center gap-1.5"><i class="fa-solid fa-check text-emerald-500"></i> Laluan masuk tanpa tangga</li>
+                        <li class="flex items-center gap-1.5"><i class="fa-solid fa-check text-emerald-500"></i> Tandas khas OKU mudah akses</li>
+                    </ul>
+                </div>
+
+                <!-- Card 2: Flexible Payments -->
+                <div class="p-6 rounded-2xl bg-gradient-to-br from-blue-50/50 to-slate-50 border border-blue-100 hover:border-blue-300 transition duration-300">
+                    <div class="w-12 h-12 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center text-xl mb-4">
+                        <i class="fa-solid fa-credit-card"></i>
+                    </div>
+                    <h4 class="text-lg font-bold text-slate-900 mb-2">Kepelbagaian Pembayaran</h4>
+                    <p class="text-xs text-slate-600 mb-2">Memudahkan transaksi anda tanpa tunai:</p>
+                    <div class="flex flex-wrap gap-1.5 text-[11px]">
+                        <span class="bg-white px-2 py-1 rounded border border-slate-200 font-medium">Kad Kredit</span>
+                        <span class="bg-white px-2 py-1 rounded border border-slate-200 font-medium">Kad Debit</span>
+                        <span class="bg-white px-2 py-1 rounded border border-slate-200 font-medium">NFC / Touch 'n Go</span>
+                        <span class="bg-white px-2 py-1 rounded border border-slate-200 font-medium">DuitNow QR</span>
+                    </div>
+                </div>
+
+                <!-- Card 3: Comfort & Amenities -->
+                <div class="p-6 rounded-2xl bg-gradient-to-br from-emerald-50/50 to-slate-50 border border-emerald-100 hover:border-emerald-300 transition duration-300">
+                    <div class="w-12 h-12 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-xl mb-4">
+                        <i class="fa-solid fa-restroom"></i>
+                    </div>
+                    <h4 class="text-lg font-bold text-slate-900 mb-2">Kemudahan Lengkap</h4>
+                    <ul class="text-xs text-slate-600 space-y-1.5">
+                        <li class="flex items-center gap-1.5"><i class="fa-solid fa-check text-emerald-500"></i> Ruang menunggu berhawa dingin</li>
+                        <li class="flex items-center gap-1.5"><i class="fa-solid fa-check text-emerald-500"></i> Tandas awam bersih & selesa</li>
+                        <li class="flex items-center gap-1.5"><i class="fa-solid fa-check text-emerald-500"></i> Suasana terapeutik & mesra kanak-kanak</li>
+                    </ul>
+                </div>
+
+                <!-- Card 4: Extended Hours -->
+                <div class="p-6 rounded-2xl bg-gradient-to-br from-amber-50/50 to-slate-50 border border-amber-100 hover:border-amber-300 transition duration-300">
+                    <div class="w-12 h-12 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center text-xl mb-4">
+                        <i class="fa-solid fa-clock font-bold"></i>
+                    </div>
+                    <h4 class="text-lg font-bold text-slate-900 mb-2">Waktu Operasi Panjang</h4>
+                    <p class="text-xs text-slate-600 mb-2">Buka dari pagi hingga 10:00 malam untuk keselesaan selepas waktu bekerja.</p>
+                    <span class="inline-block bg-amber-100 text-amber-800 text-[11px] font-bold px-2.5 py-1 rounded">Isnin - Sabtu (8 AM - 10 PM)</span>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="perkhidmatan" class="py-16 lg:py-24 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="text-center max-w-3xl mx-auto mb-16 space-y-3">
+                <span class="text-brand-600 text-xs sm:text-sm font-extrabold uppercase tracking-widest bg-brand-50 px-3 py-1 rounded-full border border-brand-200">
+                    Perkhidmatan Perubatan
+                </span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900">
+                    Rawatan & Perkhidmatan Kesihatan Komprehensif
+                </h2>
+                <p class="text-slate-600 text-sm sm:text-base">
+                    Kami komited menyediakan pelbagai jenis rawatan asas, pemeriksaan khas, dan pemantauan kesihatan berterusan untuk sekeluarga di Mentakab.
+                </p>
+            </div>
+
+            <!-- Services Grid -->
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                
+                <!-- Service 1 -->
+                <div class="bg-white p-7 rounded-2xl shadow-sm hover:shadow-md border border-slate-200/80 transition group flex flex-col justify-between">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-brand-50 text-brand-600 flex items-center justify-center text-2xl mb-6 group-hover:scale-110 group-hover:bg-brand-600 group-hover:text-white transition duration-300">
+                            <i class="fa-solid fa-stethoscope"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 mb-2">Rawatan Pesakit Luar (Outpatient)</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-4">
+                            Pemeriksaan & rawatan untuk demam, batuk, selsema, asma, cirit-birit, sakit kepala, alahan kulit, serta penyakit akut harian.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-brand-600">
+                        <span>Konsultasi Doktor GP</span>
+                        <i class="fa-solid fa-chevron-right group-hover:translate-x-1 transition"></i>
+                    </div>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="bg-white p-7 rounded-2xl shadow-sm hover:shadow-md border border-slate-200/80 transition group flex flex-col justify-between">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-rose-50 text-rose-600 flex items-center justify-center text-2xl mb-6 group-hover:scale-110 group-hover:bg-rose-600 group-hover:text-white transition duration-300">
+                            <i class="fa-solid fa-baby"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 mb-2">Kesihatan Ibu & Anak</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-4">
+                            Pemeriksaan kehamilan (antenatal), penjagaan selepas bersalin (postnatal), imunisasi bayi, dan perancang keluarga.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-rose-600">
+                        <span>Penjagaan Ibu & Bayi</span>
+                        <i class="fa-solid fa-chevron-right group-hover:translate-x-1 transition"></i>
+                    </div>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="bg-white p-7 rounded-2xl shadow-sm hover:shadow-md border border-slate-200/80 transition group flex flex-col justify-between">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center text-2xl mb-6 group-hover:scale-110 group-hover:bg-indigo-600 group-hover:text-white transition duration-300">
+                            <i class="fa-solid fa-display"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 mb-2">Imbasan Ultrasound</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-4">
+                            Imbasan janin (Scan Hamil 2D/3D/4D), pemeriksaan abdomen, pundi kencing, serta organ pelvis untuk diagnosis tepat.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-indigo-600">
+                        <span>Scan Berteknologi Tinggi</span>
+                        <i class="fa-solid fa-chevron-right group-hover:translate-x-1 transition"></i>
+                    </div>
+                </div>
+
+                <!-- Service 4 -->
+                <div class="bg-white p-7 rounded-2xl shadow-sm hover:shadow-md border border-slate-200/80 transition group flex flex-col justify-between">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center text-2xl mb-6 group-hover:scale-110 group-hover:bg-amber-600 group-hover:text-white transition duration-300">
+                            <i class="fa-solid fa-vial-virus"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 mb-2">Ujian Makmal & Darah</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-4">
+                            Ujian paras gula (HbA1c/Fasting Glucose), kolesterol, ujian fungsi buah pinggang, ujian fungsi hati, profil darah lengkap & ujian air kencing.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-amber-600">
+                        <span>Keputusan Makmal Tepat</span>
+                        <i class="fa-solid fa-chevron-right group-hover:translate-x-1 transition"></i>
+                    </div>
+                </div>
+
+                <!-- Service 5 -->
+                <div class="bg-white p-7 rounded-2xl shadow-sm hover:shadow-md border border-slate-200/80 transition group flex flex-col justify-between">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-cyan-50 text-cyan-600 flex items-center justify-center text-2xl mb-6 group-hover:scale-110 group-hover:bg-cyan-600 group-hover:text-white transition duration-300">
+                            <i class="fa-solid fa-Syringe"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 mb-2">Suntikan Vaksinasi</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-4">
+                            Suntikan Vaksin Influenza harian, Typhoid (Pengendali Makanan), Hepatitis B, HPV, serta suntikan khas bakal jemaah Umrah & Haji.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-cyan-600">
+                        <span>Vaksin Diluluskan KKM</span>
+                        <i class="fa-solid fa-chevron-right group-hover:translate-x-1 transition"></i>
+                    </div>
+                </div>
+
+                <!-- Service 6 -->
+                <div class="bg-white p-7 rounded-2xl shadow-sm hover:shadow-md border border-slate-200/80 transition group flex flex-col justify-between">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-2xl mb-6 group-hover:scale-110 group-hover:bg-emerald-600 group-hover:text-white transition duration-300">
+                            <i class="fa-solid fa-bandage"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 mb-2">Rawatan Kecil & Cuci Luka</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-4">
+                            Pembedahan kecil (minor surgery), pembersihan luka kemalangan/kencing manis, jahit luka (suturing), dan buang jahitan.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-emerald-600">
+                        <span>Steril & Prosedur Selamat</span>
+                        <i class="fa-solid fa-chevron-right group-hover:translate-x-1 transition"></i>
+                    </div>
+                </div>
+
+                <!-- Service 7 -->
+                <div class="bg-white p-7 rounded-2xl shadow-sm hover:shadow-md border border-slate-200/80 transition group flex flex-col justify-between">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-purple-50 text-purple-600 flex items-center justify-center text-2xl mb-6 group-hover:scale-110 group-hover:bg-purple-600 group-hover:text-white transition duration-300">
+                            <i class="fa-solid fa-heart-pulse"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 mb-2">Penyakit Kronik (NCD)</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-4">
+                            Pengurusan & bekalan ubat untuk Darah Tinggi (Hypertension), Kencing Manis (Diabetes), Kolesterol Tinggi & Asma.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-purple-600">
+                        <span>Pemantauan Berkala</span>
+                        <i class="fa-solid fa-chevron-right group-hover:translate-x-1 transition"></i>
+                    </div>
+                </div>
+
+                <!-- Service 8 -->
+                <div class="bg-white p-7 rounded-2xl shadow-sm hover:shadow-md border border-slate-200/80 transition group flex flex-col justify-between">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-teal-50 text-teal-600 flex items-center justify-center text-2xl mb-6 group-hover:scale-110 group-hover:bg-teal-600 group-hover:text-white transition duration-300">
+                            <i class="fa-solid fa-file-medical"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 mb-2">Medical Checkup / Pekerjaan</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-4">
+                            Pemeriksaan kesihatan masuk universiti/sekolah, pra-pekerjaan, Lesen Memandu (JPJ/GDL), dan borang pengesahan kesihatan.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-teal-600">
+                        <span>Sijil & Borang Rasmi</span>
+                        <i class="fa-solid fa-chevron-right group-hover:translate-x-1 transition"></i>
+                    </div>
+                </div>
+
+                <!-- Service 9 Special Callout Card -->
+                <div class="bg-gradient-to-br from-brand-700 to-brand-900 p-7 rounded-2xl shadow-lg text-white flex flex-col justify-between relative overflow-hidden">
+                    <div class="absolute -right-10 -bottom-10 w-40 h-40 bg-white/10 rounded-full blur-xl pointer-events-none"></div>
+                    <div>
+                        <span class="bg-white/20 text-white text-[11px] font-bold px-3 py-1 rounded-full uppercase tracking-wider inline-block mb-4">
+                            Temujanji Pantas
+                        </span>
+                        <h3 class="text-2xl font-extrabold mb-2">Perlukan Konsultasi Khusus?</h3>
+                        <p class="text-teal-100 text-sm leading-relaxed mb-6">
+                            Anda boleh menempah waktu slot yang bersesuaian terus melalui aplikasi WhatsApp tanpa perlu menunggu lama.
+                        </p>
+                    </div>
+                    <button onclick="openAppointmentModal()" class="w-full bg-white hover:bg-teal-50 text-brand-900 font-bold py-3 px-4 rounded-xl shadow transition duration-200 text-sm text-center">
+                        Buka Borang Tempahan
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive BMI Health Calculator -->
+    <section id="kalkulator-bmi" class="py-16 bg-white border-t border-slate-200/80">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-slate-900 text-white rounded-3xl p-6 sm:p-10 shadow-2xl relative overflow-hidden">
+                <div class="absolute -top-24 -left-24 w-80 h-80 bg-brand-500/20 rounded-full blur-3xl pointer-events-none"></div>
+
+                <div class="grid lg:grid-cols-12 gap-8 items-center relative z-10">
+                    
+                    <div class="lg:col-span-6 space-y-4">
+                        <span class="bg-brand-500/20 text-brand-300 border border-brand-500/30 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider inline-block">
+                            Alat Kesihatan Kendiri
+                        </span>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold">Kira Indeks Jisim Badan (BMI) Anda</h2>
+                        <p class="text-slate-300 text-sm leading-relaxed">
+                            Masukkan berat dan tinggi anda untuk mengetahui status jisim badan anda secara semakan awal. Untuk penilaian kesihatan lanjut, jumpa doktor kami di Klinik Puteri Mentakab.
+                        </p>
+                        
+                        <!-- Dynamic BMI Info Alert -->
+                        <div id="bmi-result-card" class="hidden bg-slate-800/90 border border-slate-700 p-4 rounded-2xl space-y-2">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs text-slate-400">Skor BMI Anda:</span>
+                                <span id="bmi-score" class="text-2xl font-black text-brand-400">0.0</span>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs text-slate-400">Kategori:</span>
+                                <span id="bmi-category" class="text-sm font-bold text-white">-</span>
+                            </div>
+                            <p id="bmi-advice" class="text-xs text-slate-300 pt-1 border-t border-slate-700/60 leading-normal"></p>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-6 bg-slate-800/90 backdrop-blur p-6 rounded-2xl border border-slate-700/80 space-y-4">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-300 uppercase mb-1">Berat Badan (KG)</label>
+                            <input type="number" id="bmi-weight" placeholder="Contoh: 65" class="w-full bg-slate-900 border border-slate-700 text-white rounded-xl p-3 text-sm focus:ring-2 focus:ring-brand-500 focus:outline-none">
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-slate-300 uppercase mb-1">Tinggi (CM)</label>
+                            <input type="number" id="bmi-height" placeholder="Contoh: 165" class="w-full bg-slate-900 border border-slate-700 text-white rounded-xl p-3 text-sm focus:ring-2 focus:ring-brand-500 focus:outline-none">
+                        </div>
+
+                        <div class="flex gap-3 pt-2">
+                            <button onclick="calculateBMI()" class="flex-1 bg-brand-500 hover:bg-brand-600 text-white font-bold py-3 rounded-xl transition duration-200 text-sm shadow-md">
+                                Kira BMI Sekarang
+                            </button>
+                            <button onclick="resetBMI()" class="px-4 bg-slate-700 hover:bg-slate-600 text-slate-300 rounded-xl transition text-sm">
+                                Reset
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Accessibility & Amenities Detailed Section -->
+    <section id="kemudahan" class="py-16 bg-slate-50 border-t border-slate-200/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-brand-600 text-xs font-extrabold uppercase tracking-widest bg-brand-50 px-3 py-1 rounded-full border border-brand-200">
+                    Pengalaman Mesra Pesakit
+                </span>
+                <h2 class="text-3xl font-extrabold text-slate-900 mt-3">Kemudahan & Aksesibiliti Klinik</h2>
+                <p class="text-slate-600 text-sm mt-2">
+                    Klinik Puteri Mentakab memastikan pesakit warga emas, OKU, dan ibu mengandung mendapat akses perubatan tanpa sebarang halangan.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8 items-center">
+                
+                <!-- Facility Features List -->
+                <div class="bg-white p-8 rounded-3xl border border-slate-200/80 shadow-sm space-y-6">
+                    <h3 class="text-xl font-bold text-slate-900 border-b border-slate-100 pb-3 flex items-center gap-2">
+                        <i class="fa-solid fa-universal-access text-brand-600"></i> Aksesibiliti OKU & Kemudahan Awam
+                    </h3>
+
+                    <div class="space-y-4">
+                        <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0 mt-0.5">
+                                <i class="fa-solid fa-square-parking text-lg"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-base font-bold text-slate-800">Wheelchair-Accessible Car Park</h4>
+                                <p class="text-xs text-slate-600 mt-0.5">Ruang meletak kenderaan khas OKU berhampiran pintu masuk utama klinik untuk memudahkan penurunan pesakit.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0 mt-0.5">
+                                <i class="fa-solid fa-door-open text-lg"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-base font-bold text-slate-800">Wheelchair-Accessible Entrance</h4>
+                                <p class="text-xs text-slate-600 mt-0.5">Laluan tanpa anak tangga (ramp-enabled) yang rata dan luas untuk pengguna kerusi roda dan stroller bayi.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0 mt-0.5">
+                                <i class="fa-solid fa-toilet text-lg"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-base font-bold text-slate-800">Wheelchair-Accessible Toilet</h4>
+                                <p class="text-xs text-slate-600 mt-0.5">Tandas khas yang dilengkapi pemegang keselamatan (grab bars) dan pintu yang direka mesra OKU.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Accepted Payment Options Showcase -->
+                <div class="bg-white p-8 rounded-3xl border border-slate-200/80 shadow-sm space-y-6">
+                    <h3 class="text-xl font-bold text-slate-900 border-b border-slate-100 pb-3 flex items-center gap-2">
+                        <i class="fa-solid fa-wallet text-brand-600"></i> Kaedah Pembayaran Diterima
+                    </h3>
+
+                    <p class="text-xs text-slate-600 leading-relaxed">
+                        Klinik Puteri Mentakab menerima pelbagai kaedah pembayaran secara elektronik dan tunai untuk memudahkan urusan pendaftaran dan pembayaran ubat anda:
+                    </p>
+
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/60 flex items-center gap-3">
+                            <i class="fa-solid fa-credit-card text-2xl text-blue-600"></i>
+                            <div>
+                                <h5 class="text-sm font-bold text-slate-800">Kad Kredit</h5>
+                                <span class="text-[10px] text-slate-500">Visa / Mastercard</span>
+                            </div>
+                        </div>
+
+                        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/60 flex items-center gap-3">
+                            <i class="fa-solid fa-money-check text-2xl text-teal-600"></i>
+                            <div>
+                                <h5 class="text-sm font-bold text-slate-800">Kad Debit</h5>
+                                <span class="text-[10px] text-slate-500">Semua Bank Malaysia</span>
+                            </div>
+                        </div>
+
+                        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/60 flex items-center gap-3">
+                            <i class="fa-solid fa-mobile-screen-button text-2xl text-purple-600"></i>
+                            <div>
+                                <h5 class="text-sm font-bold text-slate-800">NFC Mobile</h5>
+                                <span class="text-[10px] text-slate-500">Apple Pay / Google Pay</span>
+                            </div>
+                        </div>
+
+                        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/60 flex items-center gap-3">
+                            <i class="fa-solid fa-qrcode text-2xl text-rose-600"></i>
+                            <div>
+                                <h5 class="text-sm font-bold text-slate-800">DuitNow & eWallet</h5>
+                                <span class="text-[10px] text-slate-500">Touch 'n Go / QR</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="p-4 rounded-2xl bg-brand-50 border border-brand-200 text-brand-900 text-xs flex items-center gap-2">
+                        <i class="fa-solid fa-shield-halved text-brand-600 text-base"></i>
+                        <span>Resit rasmi perubatan dikeluarkan untuk tuntutan insurans / syarikat (panel / claim).</span>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Operating Hours Detailed Section -->
+    <section id="waktu" class="py-16 bg-white border-t border-slate-200/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+                
+                <div class="lg:col-span-5 space-y-4">
+                    <span class="text-brand-600 text-xs font-extrabold uppercase tracking-widest bg-brand-50 px-3 py-1 rounded-full border border-brand-200">
+                        Jadual Semasa
+                    </span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900">Waktu Operasi Klinik</h2>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        Klinik Puteri Mentakab beroperasi 6 hari seminggu dengan waktu perkhidmatan sehingga 10:00 malam untuk keselesaan penduduk Mentakab dan kawasan sekitarnya.
+                    </p>
+
+                    <div class="p-5 rounded-2xl bg-teal-50 border border-teal-200 space-y-2">
+                        <div class="flex items-center gap-2 text-teal-900 font-bold text-sm">
+                            <i class="fa-solid fa-bullhorn text-brand-600"></i> Nota Pesakit:
+                        </div>
+                        <p class="text-xs text-teal-800 leading-relaxed">
+                            Bagi kes kecemasan ringan atau imbasan scan, anda dinasihatkan tiba sekurang-kurangnya 30 minit sebelum waktu tutup jam 10:00 malam.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-7">
+                    <div class="bg-slate-900 text-white p-6 sm:p-8 rounded-3xl shadow-xl relative overflow-hidden">
+                        <div class="flex items-center justify-between border-b border-slate-800 pb-4 mb-6">
+                            <div>
+                                <h3 class="text-xl font-bold">Jadual Mingguan</h3>
+                                <p class="text-xs text-slate-400">Klinik Perubatan Puteri Mentakab</p>
+                            </div>
+                            <span class="text-xs bg-brand-500/20 text-brand-300 border border-brand-500/30 px-3 py-1 rounded-full font-semibold">
+                                Semakan Automatik Masa
+                            </span>
+                        </div>
+
+                        <!-- Hours Table Grid -->
+                        <div class="space-y-3 text-sm">
+                            <div class="flex items-center justify-between p-3 rounded-xl bg-slate-800/80 border border-slate-700/60" id="day-row-1">
+                                <span class="font-semibold text-slate-200">Isnin</span>
+                                <span class="font-bold text-emerald-400">8:00 AM – 10:00 PM</span>
+                            </div>
+
+                            <div class="flex items-center justify-between p-3 rounded-xl bg-slate-800/80 border border-slate-700/60" id="day-row-2">
+                                <span class="font-semibold text-slate-200">Selasa</span>
+                                <span class="font-bold text-emerald-400">8:00 AM – 10:00 PM</span>
+                            </div>
+
+                            <div class="flex items-center justify-between p-3 rounded-xl bg-slate-800/80 border border-slate-700/60" id="day-row-3">
+                                <span class="font-semibold text-slate-200">Rabu</span>
+                                <span class="font-bold text-emerald-400">8:00 AM – 10:00 PM</span>
+                            </div>
+
+                            <div class="flex items-center justify-between p-3 rounded-xl bg-slate-800/80 border border-slate-700/60" id="day-row-4">
+                                <span class="font-semibold text-slate-200">Khamis</span>
+                                <span class="font-bold text-emerald-400">8:00 AM – 10:00 PM</span>
+                            </div>
+
+                            <div class="flex items-center justify-between p-3 rounded-xl bg-slate-800/80 border border-slate-700/60" id="day-row-5">
+                                <span class="font-semibold text-slate-200">Jumaat</span>
+                                <span class="font-bold text-emerald-400">8:00 AM – 10:00 PM</span>
+                            </div>
+
+                            <div class="flex items-center justify-between p-3 rounded-xl bg-slate-800/80 border border-slate-700/60" id="day-row-6">
+                                <span class="font-semibold text-slate-200">Sabtu</span>
+                                <span class="font-bold text-emerald-400">8:00 AM – 10:00 PM</span>
+                            </div>
+
+                            <div class="flex items-center justify-between p-3 rounded-xl bg-rose-950/40 border border-rose-900/50" id="day-row-0">
+                                <span class="font-semibold text-rose-300">Ahad</span>
+                                <span class="font-bold text-rose-400 uppercase tracking-wider text-xs bg-rose-900/60 px-2.5 py-1 rounded">Tutup</span>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="py-16 bg-slate-50 border-t border-slate-200/80">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12 space-y-2">
+                <span class="text-brand-600 text-xs font-extrabold uppercase tracking-widest bg-brand-50 px-3 py-1 rounded-full border border-brand-200">
+                    Maklumat Lazim
+                </span>
+                <h2 class="text-3xl font-extrabold text-slate-900">Soalan Lazim (FAQ)</h2>
+                <p class="text-slate-600 text-sm">Jawapan bagi soalan yang kerap ditanya oleh pesakit Klinik Puteri Mentakab.</p>
+            </div>
+
+            <div class="space-y-4">
+                
+                <!-- FAQ Item 1 -->
+                <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs">
+                    <button onclick="toggleFAQ(1)" class="w-full p-5 text-left font-bold text-slate-900 flex justify-between items-center hover:bg-slate-50 transition text-sm sm:text-base">
+                        <span>Adakah saya perlu membuat temujanji terlebih dahulu atau boleh walk-in?</span>
+                        <i class="fa-solid fa-chevron-down text-brand-600 transition duration-200" id="faq-icon-1"></i>
+                    </button>
+                    <div id="faq-ans-1" class="hidden px-5 pb-5 text-xs sm:text-sm text-slate-600 border-t border-slate-100 pt-3 leading-relaxed">
+                        Pesakit boleh terus walk-in pada bila-bila masa waktu operasi (Isnin–Sabtu 8 AM - 10 PM). Walau bagaimanapun, untuk imbasan ultrasound khas, pemeriksaan kesihatan pra-pekerjaan, atau mengelakkan masa menunggu puncak, membuat temujanji awal melalui WhatsApp amat digalakkan.
+                    </div>
+                </div>
+
+                <!-- FAQ Item 2 -->
+                <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs">
+                    <button onclick="toggleFAQ(2)" class="w-full p-5 text-left font-bold text-slate-900 flex justify-between items-center hover:bg-slate-50 transition text-sm sm:text-base">
+                        <span>Adakah klinik menyediakan kemudahan tempat letak kereta OKU?</span>
+                        <i class="fa-solid fa-chevron-down text-brand-600 transition duration-200" id="faq-icon-2"></i>
+                    </button>
+                    <div id="faq-ans-2" class="hidden px-5 pb-5 text-xs sm:text-sm text-slate-600 border-t border-slate-100 pt-3 leading-relaxed">
+                        Ya, Klinik Puteri Mentakab mempunyai tempat letak kereta mesra kerusi roda (Wheelchair-accessible car park), laluan tiada anak tangga (wheelchair-accessible entrance), dan tandas khas OKU.
+                    </div>
+                </div>
+
+                <!-- FAQ Item 3 -->
+                <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs">
+                    <button onclick="toggleFAQ(3)" class="w-full p-5 text-left font-bold text-slate-900 flex justify-between items-center hover:bg-slate-50 transition text-sm sm:text-base">
+                        <span>Apakah mod pembayaran yang diterima di Klinik Puteri Mentakab?</span>
+                        <i class="fa-solid fa-chevron-down text-brand-600 transition duration-200" id="faq-icon-3"></i>
+                    </button>
+                    <div id="faq-ans-3" class="hidden px-5 pb-5 text-xs sm:text-sm text-slate-600 border-t border-slate-100 pt-3 leading-relaxed">
+                        Kami menerima Tunai, Kad Kredit (Visa/Mastercard), Kad Debit, pembayaran contactless NFC (Apple Pay/Google Pay), serta imbasan QR DuitNow dan Touch 'n Go eWallet.
+                    </div>
+                </div>
+
+                <!-- FAQ Item 4 -->
+                <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs">
+                    <button onclick="toggleFAQ(4)" class="w-full p-5 text-left font-bold text-slate-900 flex justify-between items-center hover:bg-slate-50 transition text-sm sm:text-base">
+                        <span>Bolehkah saya dapatkan suntikan vaksin Tyfoid & Influenza di klinik ini?</span>
+                        <i class="fa-solid fa-chevron-down text-brand-600 transition duration-200" id="faq-icon-4"></i>
+                    </button>
+                    <div id="faq-ans-4" class="hidden px-5 pb-5 text-xs sm:text-sm text-slate-600 border-t border-slate-100 pt-3 leading-relaxed">
+                        Ya, kami menyediakan suntikan vaksin Tyfoid bagi pengendali makanan, suntikan Influenza tahunan, vaksin Umrah/Haji, serta imunisasi asas kanak-kanak.
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact & Location Section -->
+    <section id="hubungi" class="py-16 lg:py-24 bg-white border-t border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="grid lg:grid-cols-12 gap-12 items-start">
+                
+                <!-- Contact Information -->
+                <div class="lg:col-span-5 space-y-6">
+                    <span class="text-brand-600 text-xs font-extrabold uppercase tracking-widest bg-brand-50 px-3 py-1 rounded-full border border-brand-200">
+                        Lokasi & Hubungi
+                    </span>
+                    <h2 class="text-3xl font-extrabold text-slate-900">Klinik Puteri Mentakab</h2>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        Terletak strategik di Bandar Mentakab dengan akses mudah dan tempat letak kereta yang selesa.
+                    </p>
+
+                    <div class="space-y-4 pt-2">
+                        
+                        <!-- Address Box -->
+                        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 flex items-start gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-brand-100 text-brand-700 flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-location-dot"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-xs font-bold text-slate-400 uppercase">Alamat Premis</h4>
+                                <p class="text-sm font-semibold text-slate-800 mt-0.5">
+                                    NO 27, Jalan Bunga Matahari, BANDAR MENTAKAB, 28400 Mentakab, Pahang
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Phone Box -->
+                        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 flex items-start gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-brand-100 text-brand-700 flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-phone"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-xs font-bold text-slate-400 uppercase">Telefon Pejabat</h4>
+                                <a href="tel:092777550" class="text-sm font-semibold text-slate-900 hover:text-brand-600 mt-0.5 block">
+                                    09-277 7550
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- WhatsApp Box -->
+                        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 flex items-start gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
+                                <i class="fa-brands fa-whatsapp text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-xs font-bold text-slate-400 uppercase">Talian WhatsApp / Mobil</h4>
+                                <a href="https://wa.me/60164400117" target="_blank" class="text-sm font-semibold text-emerald-700 hover:underline mt-0.5 block">
+                                    016-440 0117
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Email Box -->
+                        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 flex items-start gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-brand-100 text-brand-700 flex items-center justify-center shrink-0">
+                                <i class="fa-regular fa-envelope"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-xs font-bold text-slate-400 uppercase">E-mel Rasmi</h4>
+                                <a href="mailto:klinikputeri23@gmail.com" class="text-sm font-semibold text-slate-900 hover:text-brand-600 mt-0.5 block">
+                                    klinikputeri23@gmail.com
+                                </a>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- Direct Map Action -->
+                    <div class="flex gap-3 pt-2">
+                        <a href="https://maps.google.com/?cid=16593827241652018005" target="_blank" class="flex-1 bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold py-3.5 px-4 rounded-xl shadow text-center flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-map font-bold"></i> Google Maps
+                        </a>
+                        <a href="https://waze.com/ul?q=Klinik+Puteri+Mentakab" target="_blank" class="flex-1 bg-sky-500 hover:bg-sky-600 text-white text-xs font-bold py-3.5 px-4 rounded-xl shadow text-center flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-location-arrow"></i> Navigation Waze
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Google Maps Interactive Preview Box -->
+                <div class="lg:col-span-7">
+                    <div class="bg-slate-100 rounded-3xl p-3 border border-slate-200 shadow-md h-[450px] relative overflow-hidden">
+                        <iframe 
+                            title="Lokasi Klinik Puteri Mentakab"
+                            class="w-full h-full rounded-2xl border-0"
+                            src="https://maps.google.com/maps?q=NO%2027,%20Jalan%20Bunga%20Matahari,%20BANDAR%20MENTAKAB,%2028400%20Mentakab,%20Pahang&t=&z=16&ie=UTF8&iwloc=&output=embed"
+                            allowfullscreen="" 
+                            loading="lazy" 
+                            referrerpolicy="no-referrer-when-downgrade">
+                        </iframe>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Appointment Booking Modal -->
+    <div id="booking-modal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white w-full max-w-lg rounded-3xl shadow-2xl overflow-hidden border border-slate-100 animate-in fade-in zoom-in duration-200">
+            
+            <div class="bg-gradient-to-r from-brand-700 to-brand-600 p-6 text-white flex items-center justify-between">
+                <div>
+                    <h3 class="text-xl font-bold">Tempah Temujanji / Pertanyaan</h3>
+                    <p class="text-xs text-teal-100 mt-0.5">Dihantar terus ke WhatsApp Klinik Puteri Mentakab</p>
+                </div>
+                <button onclick="closeAppointmentModal()" class="w-8 h-8 rounded-full bg-white/20 hover:bg-white/30 text-white flex items-center justify-center transition">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <form id="appointment-form" onsubmit="handleAppointmentSubmit(event)" class="p-6 space-y-4">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Nama Pesakit / Penjaga *</label>
+                    <input type="text" id="appt-name" required placeholder="Contoh: Ahmad Bin Razak" class="w-full border border-slate-300 rounded-xl p-3 text-sm focus:ring-2 focus:ring-brand-500 focus:outline-none">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Nombor Telefon / WhatsApp *</label>
+                    <input type="tel" id="appt-phone" required placeholder="Contoh: 012-345 6789" class="w-full border border-slate-300 rounded-xl p-3 text-sm focus:ring-2 focus:ring-brand-500 focus:outline-none">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Jenis Perkhidmatan Diperlukan *</label>
+                    <select id="appt-service" required class="w-full border border-slate-300 rounded-xl p-3 text-sm focus:ring-2 focus:ring-brand-500 focus:outline-none bg-white">
+                        <option value="Rawatan Umun / Demam / Selsema">Rawatan Umun / Demam / Batuk</option>
+                        <option value="Imbasan Ultrasound (Scan Hamil/Pelvis)">Imbasan Ultrasound (Scan Hamil/Pelvis)</option>
+                        <option value="Pemeriksaan Ibu & Anak / Imunisasi Bayi">Pemeriksaan Ibu & Anak / Imunisasi Bayi</option>
+                        <option value="Ujian Darah / Makmal / Kesihatan">Ujian Darah / Makmal / Checkup</option>
+                        <option value="Suntikan Vaksinasi (Influenza/Typhoid/Umrah)">Suntikan Vaksinasi (Influenza/Typhoid/Umrah)</option>
+                        <option value="Rawatan Cuci Luka / Bedah Kecil">Rawatan Cuci Luka / Bedah Kecil</option>
+                        <option value="Pemeriksaan Lesen / Universiti / Pekerjaan">Pemeriksaan Lesen / Universiti / Pekerjaan</option>
+                        <option value="Konsultasi Lain-lain">Pertanyaan Lain-lain</option>
+                    </select>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Cadangan Tarikh</label>
+                        <input type="date" id="appt-date" class="w-full border border-slate-300 rounded-xl p-3 text-sm focus:ring-2 focus:ring-brand-500 focus:outline-none bg-white">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Waktu Pilihan</label>
+                        <select id="appt-time" class="w-full border border-slate-300 rounded-xl p-3 text-sm focus:ring-2 focus:ring-brand-500 focus:outline-none bg-white">
+                            <option value="Pagi (8:00 AM - 12:00 PM)">Pagi (8 AM - 12 PM)</option>
+                            <option value="Tengah Hari (12:00 PM - 4:00 PM)">Tengah Hari (12 PM - 4 PM)</option>
+                            <option value="Petang / Malam (4:00 PM - 9:30 PM)">Petang / Malam (4 PM - 9.30 PM)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Catatan Tambahan (Pilihan)</label>
+                    <textarea id="appt-notes" rows="2" placeholder="Contoh: Scan hamil 4D, ada masalah alahan ubat, dsb." class="w-full border border-slate-300 rounded-xl p-3 text-sm focus:ring-2 focus:ring-brand-500 focus:outline-none"></textarea>
+                </div>
+
+                <div class="pt-2 flex gap-3">
+                    <button type="button" onclick="closeAppointmentModal()" class="w-1/3 border border-slate-300 hover:bg-slate-100 text-slate-700 font-semibold py-3 rounded-xl transition text-sm">
+                        Batal
+                    </button>
+                    <button type="submit" class="w-2/3 bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 rounded-xl shadow-md transition text-sm flex items-center justify-center gap-2">
+                        <i class="fa-brands fa-whatsapp text-lg"></i> Hantar Ke WhatsApp
+                    </button>
+                </div>
+            </form>
+
+        </div>
+    </div>
+
+    <!-- Footer Section -->
+    <footer class="bg-slate-950 text-slate-400 text-xs py-12 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+            
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 pb-8 border-b border-slate-800">
+                
+                <div class="md:col-span-2 space-y-3">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-brand-600 text-white flex items-center justify-center font-bold text-xl">
+                            <i class="fa-solid fa-user-nurse"></i>
+                        </div>
+                        <span class="text-lg font-extrabold text-white tracking-tight">KLINIK PUTERI MENTAKAB</span>
+                    </div>
+                    <p class="text-slate-400 text-xs leading-relaxed max-w-md">
+                        Pusat perubatan umum pilihan komuniti Mentakab & Temerloh. Kami sentiasa mengutamakan keselesaan, keramahan, dan penjagaan kesihatan berkualiti tinggi untuk sekeluarga.
+                    </p>
+                    <div class="text-[11px] text-slate-500">
+                        <p>No KKM / Lesen Klinik GP Berdaftar</p>
+                    </div>
+                </div>
+
+                <div class="space-y-2">
+                    <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-3">Pautan Pantas</h4>
+                    <ul class="space-y-1.5">
+                        <li><a href="#utama" class="hover:text-white transition">Utama</a></li>
+                        <li><a href="#perkhidmatan" class="hover:text-white transition">Perkhidmatan Perubatan</a></li>
+                        <li><a href="#kemudahan" class="hover:text-white transition">Kemudahan OKU & Bayaran</a></li>
+                        <li><a href="#waktu" class="hover:text-white transition">Waktu Operasi</a></li>
+                        <li><a href="#kalkulator-bmi" class="hover:text-white transition">Kalkulator BMI</a></li>
+                    </ul>
+                </div>
+
+                <div class="space-y-2">
+                    <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-3">Talian Hubungi</h4>
+                    <p class="text-slate-300">Telefon: <a href="tel:092777550" class="hover:underline text-white">09-277 7550</a></p>
+                    <p class="text-slate-300">WhatsApp: <a href="https://wa.me/60164400117" class="hover:underline text-white">016-440 0117</a></p>
+                    <p class="text-slate-300">E-mel: <a href="mailto:klinikputeri23@gmail.com" class="hover:underline text-white">klinikputeri23@gmail.com</a></p>
+                </div>
+
+            </div>
+
+            <!-- Emergency Disclaimer -->
+            <div class="bg-slate-900 p-4 rounded-2xl border border-slate-800 text-slate-400 flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
+                <div class="flex items-center gap-2">
+                    <i class="fa-solid fa-triangle-exclamation text-amber-500 text-base shrink-0"></i>
+                    <span><strong>Nota Kecemasan Kritikal:</strong> Bagi kes kemalangan teruk atau kecemasan mengancam nyawa 24 jam, sila terus ke Jabatan Kecemasan Hospital Temerloh / Hospital Mentakab terdekat.</span>
+                </div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row justify-between items-center gap-4 text-slate-500 text-[11px]">
+                <p>&copy; <span id="year">2026</span> KLINIK PUTERI MENTAKAB. Hak Cipta Terpelihara.</p>
+                <p>Bandar Mentakab, Pahang Darul Makmur</p>
+            </div>
+
+        </div>
+    </footer>
+
+    <script>
+        // Set dynamic current year
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // 1. Mobile Menu Toggle
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        // 2. FAQ Accordion Logic
+        function toggleFAQ(num) {
+            const ans = document.getElementById(`faq-ans-${num}`);
+            const icon = document.getElementById(`faq-icon-${num}`);
+            
+            if (ans.classList.contains('hidden')) {
+                ans.classList.remove('hidden');
+                icon.classList.add('rotate-180');
+            } else {
+                ans.classList.add('hidden');
+                icon.classList.remove('rotate-180');
+            }
+        }
+
+        // 3. Live Operating Status Logic (Checks local Malaysian Time GMT+8)
+        function checkOperatingStatus() {
+            const now = new Date();
+            // Convert to Malaysia Time offset if needed, or local browser time
+            const day = now.getDay(); // 0 = Sunday, 1 = Monday, ..., 6 = Saturday
+            const hours = now.getHours();
+            const minutes = now.getMinutes();
+            const totalMinutes = hours * 60 + minutes;
+
+            // Operating Hours: 8:00 AM (480 mins) to 10:00 PM (1320 mins)
+            const openTime = 8 * 60; // 480
+            const closeTime = 22 * 60; // 1320
+
+            const dot = document.getElementById('live-status-dot');
+            const text = document.getElementById('live-status-text');
+
+            // Highlight current day in table if present
+            const currentDayRow = document.getElementById(`day-row-${day}`);
+            if (currentDayRow) {
+                currentDayRow.classList.add('ring-2', 'ring-brand-500', 'bg-slate-800');
+            }
+
+            if (day === 0) { // Sunday = Closed
+                dot.className = "w-2.5 h-2.5 rounded-full bg-rose-500";
+                text.innerHTML = '<span class="text-rose-600">TUTUP HARI INI (AHAD)</span> • Buka Esok 8:00 AM';
+            } else {
+                if (totalMinutes >= openTime && totalMinutes < closeTime) {
+                    dot.className = "w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse";
+                    text.innerHTML = '<span class="text-emerald-600 font-bold">BUKA SEKARANG</span> • Harini 8:00 AM – 10:00 PM';
+                } else if (totalMinutes < openTime) {
+                    dot.className = "w-2.5 h-2.5 rounded-full bg-amber-500";
+                    text.innerHTML = '<span class="text-amber-600">BEROPERASI HARI INI</span> • Buka jam 8:00 AM';
+                } else {
+                    dot.className = "w-2.5 h-2.5 rounded-full bg-slate-400";
+                    text.innerHTML = '<span class="text-slate-600">TUTUP SEKARANG</span> • Buka Esok 8:00 AM';
+                }
+            }
+        }
+
+        // 4. Appointment Booking Modal Toggle & WhatsApp Generator
+        function openAppointmentModal() {
+            document.getElementById('booking-modal').classList.remove('hidden');
+            // Set default date to today
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('appt-date').value = today;
+        }
+
+        function closeAppointmentModal() {
+            document.getElementById('booking-modal').classList.add('hidden');
+        }
+
+        function handleAppointmentSubmit(e) {
+            e.preventDefault();
+            const name = document.getElementById('appt-name').value;
+            const phone = document.getElementById('appt-phone').value;
+            const service = document.getElementById('appt-service').value;
+            const date = document.getElementById('appt-date').value;
+            const time = document.getElementById('appt-time').value;
+            const notes = document.getElementById('appt-notes').value;
+
+            let message = `*TEMPAHAN TEMUJANJI / PERTANYAAN - KLINIK PUTERI MENTAKAB*\n\n`;
+            message += `👤 *Nama:* ${name}\n`;
+            message += `📞 *Telefon:* ${phone}\n`;
+            message += `🏥 *Perkhidmatan:* ${service}\n`;
+            message += `📅 *Cadangan Tarikh:* ${date}\n`;
+            message += `⏰ *Masa Pilihan:* ${time}\n`;
+            if (notes.trim() !== '') {
+                message += `📝 *Catatan:* ${notes}\n`;
+            }
+            message += `\nSaya ingin mengesahkan kelapangan slot di Klinik Puteri Mentakab. Terima kasih.`;
+
+            const encodedMsg = encodeURIComponent(message);
+            const waUrl = `https://wa.me/60164400117?text=${encodedMsg}`;
+            
+            closeAppointmentModal();
+            window.open(waUrl, '_blank');
+        }
+
+        // 5. BMI Calculator Logic
+        function calculateBMI() {
+            const weight = parseFloat(document.getElementById('bmi-weight').value);
+            const heightCm = parseFloat(document.getElementById('bmi-height').value);
+            const resultCard = document.getElementById('bmi-result-card');
+            const scoreEl = document.getElementById('bmi-score');
+            const categoryEl = document.getElementById('bmi-category');
+            const adviceEl = document.getElementById('bmi-advice');
+
+            if (!weight || !heightCm || weight <= 0 || heightCm <= 0) {
+                alert('Sila masukkan nilai berat (kg) dan tinggi (cm) yang sah.');
+                return;
+            }
+
+            const heightM = heightCm / 100;
+            const bmi = (weight / (heightM * heightM)).toFixed(1);
+
+            scoreEl.textContent = bmi;
+            resultCard.classList.remove('hidden');
+
+            if (bmi < 18.5) {
+                categoryEl.textContent = 'Kurang Berat Badan (Underweight)';
+                categoryEl.className = 'text-sm font-bold text-amber-400';
+                adviceEl.textContent = 'Disyorkan mendapatkan konsultasi pemakanan sihat & pemeriksaan darah di Klinik Puteri Mentakab.';
+            } else if (bmi >= 18.5 && bmi <= 24.9) {
+                categoryEl.textContent = 'Berat Badan Ideal (Normal)';
+                categoryEl.className = 'text-sm font-bold text-emerald-400';
+                adviceEl.textContent = 'Tahniah! Kekalkan gaya hidup sihat dan pemeriksaan kesihatan berkala.';
+            } else if (bmi >= 25.0 && bmi <= 29.9) {
+                categoryEl.textContent = 'Berlebihan Berat Badan (Overweight)';
+                categoryEl.className = 'text-sm font-bold text-amber-400';
+                adviceEl.textContent = 'Disyorkan menyemak paras gula & kolesterol di Klinik Puteri Mentakab bagi mengelakkan risiko penyakit kronik.';
+            } else {
+                categoryEl.textContent = 'Obesiti (Obese)';
+                categoryEl.className = 'text-sm font-bold text-rose-400';
+                adviceEl.textContent = 'Disyorkan membuat pemeriksaan profil darah lengkap (NCD check) & konsultasi doktor di klinik kami.';
+            }
+        }
+
+        function resetBMI() {
+            document.getElementById('bmi-weight').value = '';
+            document.getElementById('bmi-height').value = '';
+            document.getElementById('bmi-result-card').classList.add('hidden');
+        }
+
+        // Initialize on load
+        window.onload = function() {
+            checkOperatingStatus();
+        }
+    </script>
+</body>
+</html>
